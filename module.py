@@ -63,10 +63,23 @@ class MelodiMailboxModule(ApplicationModule):
                 MailFolderModel,
                 MailSyncStateModel,
                 MailThreadModel,
-                MailMessageModel,
-                MailAttachmentModel,
             ]
         )
+        if getattr(self.app, "db", None) is not None and self.app.db.is_postgresql():
+            import importlib
+            from core.db.partitioning import ensure_partitioned_table_pg
+            from modules.melodi_mailbox.config import MailTables
+            mig_mod = importlib.import_module("modules.melodi_mailbox.migrations.001_partition_messages")
+            async with self.app.db.get_session() as session:
+                await ensure_partitioned_table_pg(
+                    session,
+                    MailTables.MESSAGES,
+                    mig_mod.build_mailbox_messages_pg_ddl(),
+                    index_sqls=mig_mod.MAILBOX_MESSAGES_PG_INDEXES,
+                    drop_incoming_fks=True,
+                )
+                await session.commit()
+        await self.app.db.create_all([MailMessageModel, MailAttachmentModel])
 
     def _register_actions(self):
         self.add_action("mail.list_accounts", self.action_list_accounts)
@@ -120,6 +133,21 @@ class MelodiMailboxModule(ApplicationModule):
 
         # 2. Migrations
         await self.run_dev_migrations()
+
+        try:
+            from modules.melodi_mailbox.config import MailTables
+            self.register_partitioned_table(
+                table_name=MailTables.MESSAGES,
+                column="created_at",
+                interval="yearly",
+                precreate=2,
+                create_default=True,
+                retention_periods=None,
+                retention_action="detach",
+                description="Messages e-mail de la messagerie interne",
+            )
+        except Exception:
+            pass
 
         # 3. Initialisation des services
         self.crypto_service = CryptoService.from_app(self.app)

@@ -170,6 +170,7 @@ export interface MailStoreState {
   threads: MailThreadSummary[];
   threadsTotal: number;
   threadsPage: number;
+  threadsPerPage: number;
   activeThread: MailThreadDetail | null;
   loadingAccounts: boolean;
   loadingFolders: boolean;

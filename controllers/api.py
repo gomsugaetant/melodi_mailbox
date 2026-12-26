@@ -1,3 +1,5 @@
+"""Contrôleur API REST du module client webmail ``melodi_mailbox``."""
+
 from __future__ import annotations
 
 import json

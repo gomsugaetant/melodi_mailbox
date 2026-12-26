@@ -1,3 +1,5 @@
+"""Service de gestion des comptes e-mail, dossiers et messages de ``melodi_mailbox``."""
+
 from __future__ import annotations
 
 import logging

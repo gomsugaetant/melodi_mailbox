@@ -391,15 +391,7 @@ class MailAttachmentModel(BaseModel):
     __tablename__ = MailTables.ATTACHMENTS
 
     attachment_id: Mapped[str] = mapped_column(String(36), primary_key=True)
-    message_id: Mapped[str] = mapped_column(
-        String(36),
-        ForeignKey(
-            f"{MailTables.MESSAGES}.message_id",
-            name=f"fk_{MailTables.ATTACHMENTS}_message_id",
-            ondelete="CASCADE",
-        ),
-        nullable=False,
-    )
+    message_id: Mapped[str] = mapped_column(String(36), nullable=False)
     organization_id: Mapped[str] = mapped_column(String(100), nullable=False, default="default")
     media_id: Mapped[str] = mapped_column(String(100), nullable=False)
     filename: Mapped[str] = mapped_column(String(255), nullable=False)

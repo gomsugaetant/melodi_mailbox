@@ -77,6 +77,15 @@ export const MailWorkspaceView: ComponentDef = {
     threads(this: any): MailThreadSummary[] {
       return this.$store.state.threads || [];
     },
+    threadsTotal(this: any): number {
+      return this.$store.state.threadsTotal || 0;
+    },
+    threadsPage(this: any): number {
+      return this.$store.state.threadsPage || 1;
+    },
+    threadsPerPage(this: any): number {
+      return this.$store.state.threadsPerPage || 30;
+    },
     activeThread(this: any): MailThreadDetail | null {
       return this.$store.state.activeThread || null;
     },
@@ -165,14 +174,25 @@ export const MailWorkspaceView: ComponentDef = {
       }, 280);
     },
 
-    reloadThreads(this: any, page = 1) {
+    reloadThreads(this: any, page = 1, perPage?: number) {
       this.$store.dispatch('fetchThreads', {
         page,
+        per_page: perPage || this.threadsPerPage || 30,
         search: this.searchQuery,
         unread: this.activeFilter === 'unread',
         starred: this.activeFilter === 'starred',
         has_attachments: this.activeFilter === 'attachments',
       });
+    },
+
+    onThreadsPageChange(this: any, e: CustomEvent) {
+      const nextPage = Number(e?.detail?.page) || 1;
+      this.reloadThreads(nextPage, this.threadsPerPage);
+    },
+
+    onThreadsPerPageChange(this: any, e: CustomEvent) {
+      const nextPerPage = Number(e?.detail?.perPage) || 30;
+      this.reloadThreads(1, nextPerPage);
     },
 
     openThread(this: any, thread: MailThreadSummary) {

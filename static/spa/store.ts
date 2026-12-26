@@ -29,6 +29,7 @@ export const store = new MelodiStore({
     threads: [],
     threadsTotal: 0,
     threadsPage: 1,
+    threadsPerPage: 30,
     activeThread: null,
     loadingAccounts: false,
     loadingFolders: false,
@@ -91,10 +92,14 @@ export const store = new MelodiStore({
     SET_LOADING_FOLDERS(state: MailStoreState, value: boolean) {
       state.loadingFolders = value;
     },
-    SET_THREADS(state: MailStoreState, payload: { items: MailThreadSummary[]; total: number; page: number }) {
+    SET_THREADS(
+      state: MailStoreState,
+      payload: { items: MailThreadSummary[]; total: number; page: number; perPage?: number }
+    ) {
       state.threads = payload.items || [];
       state.threadsTotal = payload.total || 0;
       state.threadsPage = payload.page || 1;
+      if (payload.perPage) state.threadsPerPage = payload.perPage;
     },
     SET_ACTIVE_THREAD(state: MailStoreState, detail: MailThreadDetail | null) {
       state.activeThread = detail;
@@ -175,15 +180,23 @@ export const store = new MelodiStore({
 
     async fetchThreads(
       { commit, state }: any,
-      opts: { page?: number; search?: string; unread?: boolean; starred?: boolean; has_attachments?: boolean } = {}
+      opts: {
+        page?: number;
+        per_page?: number;
+        search?: string;
+        unread?: boolean;
+        starred?: boolean;
+        has_attachments?: boolean;
+      } = {}
     ) {
       if (!state.activeAccountId) return;
       commit('SET_LOADING_THREADS', true);
       try {
+        const perPage = opts.per_page || state.threadsPerPage || 30;
         const params: Record<string, any> = {
           account_id: state.activeAccountId,
           page: opts.page || 1,
-          per_page: 30,
+          per_page: perPage,
         };
         if (state.activeFolderId && !opts.starred) {
           params.folder_id = state.activeFolderId;
@@ -200,7 +213,8 @@ export const store = new MelodiStore({
         commit('SET_THREADS', {
           items: res?.data || [],
           total: res?.meta?.total || 0,
-          page: res?.meta?.page || 1,
+          page: res?.meta?.page || opts.page || 1,
+          perPage: res?.meta?.per_page || perPage,
         });
       } finally {
         commit('SET_LOADING_THREADS', false);

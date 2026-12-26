@@ -40,12 +40,23 @@ export const AccountsView: ComponentDef = {
       autodiscoverInfo: null as AutodiscoverResult | null,
       testResult: null as ConnectionTestResult | null,
       formError: null as string | null,
+      page: 1,
+      perPage: 20,
     };
   },
 
   computed: {
     accounts(this: any): MailAccount[] {
       return this.$store.state.accounts || [];
+    },
+    paginatedAccounts(this: any): MailAccount[] {
+      const list: MailAccount[] = this.accounts || [];
+      const helper = (window as any).melodi?.pagination;
+      if (helper && typeof helper.slice === 'function') {
+        return helper.slice(list, this.page, this.perPage);
+      }
+      const start = (this.page - 1) * this.perPage;
+      return list.slice(start, start + this.perPage);
     },
     loading(this: any): boolean {
       return Boolean(this.$store.state.loadingAccounts);
@@ -68,6 +79,15 @@ export const AccountsView: ComponentDef = {
 
     goToWorkspace(this: any) {
       this.$router.push('/');
+    },
+
+    onAccountsPageChange(this: any, e: CustomEvent) {
+      this.page = Number(e?.detail?.page) || 1;
+    },
+
+    onAccountsPerPageChange(this: any, e: CustomEvent) {
+      this.perPage = Number(e?.detail?.perPage) || 20;
+      this.page = 1;
     },
 
     openCreateModal(this: any) {

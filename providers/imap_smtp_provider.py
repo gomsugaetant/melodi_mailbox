@@ -1,3 +1,5 @@
+"""Fournisseur IMAP/SMTP asynchrone de synchronisation et d'envoi pour ``melodi_mailbox``."""
+
 from __future__ import annotations
 
 import asyncio
