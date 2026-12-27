@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from typing import Any, Optional
 
-from core.module import ApplicationModule, Permission
+from core.module import ApplicationModule, Perm
 from modules.melodi_mailbox.controllers.api import MailAPIController
 from modules.melodi_mailbox.controllers.web import MailWebController
 from modules.melodi_mailbox.models.models import (
@@ -42,17 +42,16 @@ class MelodiMailboxModule(ApplicationModule):
         self.message_service: Optional[MailMessageService] = None
         self.send_service: Optional[MailSendService] = None
 
-    def _get_permissions(self):
-        return [
-            Permission(self, "mail:read", "Consulter les boîtes mail et messages"),
-            Permission(self, "mail:send", "Composer et envoyer des emails"),
-            Permission(self, "mail:manage_accounts", "Configurer et tester les comptes email"),
-            Permission(self, "mail:manage_folders", "Créer et organiser les dossiers email"),
-            Permission(self, "mail:manage_rules", "Gérer les règles et filtres automatiques"),
-            Permission(self, "mail:manage_templates", "Gérer les modèles et signatures"),
-            Permission(self, "mail:delete", "Supprimer définitivement des emails"),
-            Permission(self, "mail:admin", "Administration complète de MELODI Mailbox"),
-        ]
+    permissions = [
+        Perm("mail:read", "Consulter les boîtes mail et messages"),
+        Perm("mail:send", "Composer et envoyer des emails"),
+        Perm("mail:manage_accounts", "Configurer et tester les comptes email"),
+        Perm("mail:manage_folders", "Créer et organiser les dossiers email"),
+        Perm("mail:manage_rules", "Gérer les règles et filtres automatiques"),
+        Perm("mail:manage_templates", "Gérer les modèles et signatures"),
+        Perm("mail:delete", "Supprimer définitivement des emails"),
+        Perm("mail:admin", "Administration complète de MELODI Mailbox"),
+    ]
 
     async def run_dev_migrations(self):
         await self.app.db.create_all(
@@ -129,7 +128,6 @@ class MelodiMailboxModule(ApplicationModule):
 
     async def load(self):
         # 1. Permissions
-        self.permissions = self._get_permissions()
 
         # 2. Migrations
         await self.run_dev_migrations()

@@ -313,7 +313,7 @@ def test_api_controller_contract_matches_spa_store():
         try:
             mail_mod = MelodiMailboxModule()
             mail_mod.account_service = svc
-            perms = mail_mod._get_permissions()
+            perms = mail_mod.permissions
             assert len(perms) >= 8
 
             class _FakeResponse:
