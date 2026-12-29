@@ -142,16 +142,16 @@
               placeholder="{{ t('mail.search_placeholder', 'Rechercher (objet, expéditeur, contenu)...') }}"
             />
             <div class="d-flex flex-wrap gap-1">
-              <button type="button" class="ds-btn ds-btn-xs" :class="activeFilter === 'all' ? 'ds-btn-primary' : 'ds-btn-outline-secondary'" @click="setFilter('all')">
+              <button type="button" class="ds-btn ds-btn-xs" :class="activeFilter === 'all' ? 'ds-btn-primary' : 'ds-btn-gray'" @click="setFilter('all')">
                 {{ t('mail.filter_all', 'Tous') }}
               </button>
-              <button type="button" class="ds-btn ds-btn-xs" :class="activeFilter === 'unread' ? 'ds-btn-primary' : 'ds-btn-outline-secondary'" @click="setFilter('unread')">
+              <button type="button" class="ds-btn ds-btn-xs" :class="activeFilter === 'unread' ? 'ds-btn-primary' : 'ds-btn-gray'" @click="setFilter('unread')">
                 {{ t('mail.filter_unread', 'Non lus') }}
               </button>
-              <button type="button" class="ds-btn ds-btn-xs" :class="activeFilter === 'starred' ? 'ds-btn-primary' : 'ds-btn-outline-secondary'" @click="setFilter('starred')">
+              <button type="button" class="ds-btn ds-btn-xs" :class="activeFilter === 'starred' ? 'ds-btn-primary' : 'ds-btn-gray'" @click="setFilter('starred')">
                 {{ t('mail.filter_starred', 'Favoris') }}
               </button>
-              <button type="button" class="ds-btn ds-btn-xs" :class="activeFilter === 'attachments' ? 'ds-btn-primary' : 'ds-btn-outline-secondary'" @click="setFilter('attachments')">
+              <button type="button" class="ds-btn ds-btn-xs" :class="activeFilter === 'attachments' ? 'ds-btn-primary' : 'ds-btn-gray'" @click="setFilter('attachments')">
                 {{ t('mail.filter_attachments', 'Pièces jointes') }}
               </button>
             </div>
@@ -231,16 +231,16 @@
             <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 pb-3 mb-3 border-bottom">
               <h5 class="mb-0 fw-bold">[[ activeThread.subject ]]</h5>
               <div class="d-flex flex-wrap gap-1">
-                <button type="button" class="ds-btn ds-btn-xs ds-btn-outline-secondary" @click="markThreadUnread">
+                <button type="button" class="ds-btn ds-btn-xs ds-btn-gray" @click="markThreadUnread">
                   {{ t('mail.mark_unread', 'Marquer non lu') }}
                 </button>
-                <button type="button" class="ds-btn ds-btn-xs ds-btn-outline-secondary" @click="moveActiveThread('archive')">
+                <button type="button" class="ds-btn ds-btn-xs ds-btn-gray" @click="moveActiveThread('archive')">
                   {{ t('mail.archive', 'Archiver') }}
                 </button>
-                <button type="button" class="ds-btn ds-btn-xs ds-btn-outline-warning" @click="moveActiveThread('trash')">
+                <button type="button" class="ds-btn ds-btn-xs ds-btn-warning-tinted" @click="moveActiveThread('trash')">
                   {{ t('mail.move_trash', 'Corbeille') }}
                 </button>
-                <button type="button" class="ds-btn ds-btn-xs ds-btn-outline-danger" @click="deleteActiveThread">
+                <button type="button" class="ds-btn ds-btn-xs ds-btn-danger-tinted" @click="deleteActiveThread">
                   {{ t('mail.delete_forever', 'Supprimer définitivement') }}
                 </button>
               </div>
@@ -262,13 +262,13 @@
                   </div>
                   <div class="d-flex align-items-center gap-2">
                     <span class="ds-text-muted small">[[ formatDate(msg.received_at || msg.sent_at) ]]</span>
-                    <button type="button" class="ds-btn ds-btn-xs ds-btn-outline-primary" @click="replyToMessage(msg, false)">
+                    <button type="button" class="ds-btn ds-btn-xs ds-btn-tinted" @click="replyToMessage(msg, false)">
                       {{ t('mail.reply', 'Répondre') }}
                     </button>
-                    <button type="button" class="ds-btn ds-btn-xs ds-btn-outline-secondary" @click="replyToMessage(msg, true)">
+                    <button type="button" class="ds-btn ds-btn-xs ds-btn-gray" @click="replyToMessage(msg, true)">
                       {{ t('mail.reply_all', 'Répondre à tous') }}
                     </button>
-                    <button type="button" class="ds-btn ds-btn-xs ds-btn-outline-secondary" @click="forwardMessage(msg)">
+                    <button type="button" class="ds-btn ds-btn-xs ds-btn-gray" @click="forwardMessage(msg)">
                       {{ t('mail.forward', 'Transférer') }}
                     </button>
                   </div>
@@ -276,7 +276,7 @@
 
                 <div v-if="hasBlockedImages(msg) && !isRemoteImagesShown(msg.message_id)" class="ds-alert ds-alert-info py-1 px-2 small mb-2 d-flex justify-content-between align-items-center">
                   <span>Images externes masquées par sécurité.</span>
-                  <button type="button" class="ds-btn ds-btn-xs ds-btn-outline-primary" @click="allowRemoteImages(msg.message_id)">
+                  <button type="button" class="ds-btn ds-btn-xs ds-btn-tinted" @click="allowRemoteImages(msg.message_id)">
                     {{ t('mail.show_remote_images', 'Afficher les images externes bloquées') }}
                   </button>
                 </div>
@@ -297,7 +297,7 @@
                       v-for="att in msg.attachments"
                       :key="att.attachment_id"
                       :href="att.download_url"
-                      class="ds-btn ds-btn-xs ds-btn-outline-secondary d-inline-flex align-items-center gap-1"
+                      class="ds-btn ds-btn-xs ds-btn-gray d-inline-flex align-items-center gap-1"
                     >
                       <img :src="iconUrl('attach_file')" style="width: 14px; height: 14px;" alt="PJ" />
                       <span>[[ att.filename ]] ([[ formatSize(att.size_bytes) ]])</span>
@@ -319,14 +319,14 @@
             <h5 class="mb-0 fw-bold">{{ t('mail.compose_btn', 'Nouveau message') }}</h5>
             <span v-if="draftStatusText" class="ds-badge ds-badge-neutral">[[ draftStatusText ]]</span>
           </div>
-          <button type="button" class="ds-btn ds-btn-sm ds-btn-outline-secondary" @click="closeComposer">✕</button>
+          <button type="button" class="ds-btn ds-btn-sm ds-btn-gray" @click="closeComposer">✕</button>
         </div>
 
         <form @submit="submitSend">
           <div class="mb-2">
             <div class="d-flex justify-content-between align-items-center mb-1">
               <label class="ds-label mb-0">{{ t('mail.to', 'À') }} *</label>
-              <button type="button" class="ds-btn ds-btn-xs ds-btn-outline-secondary" @click="showCcBcc = !showCcBcc">
+              <button type="button" class="ds-btn ds-btn-xs ds-btn-gray" @click="showCcBcc = !showCcBcc">
                 {{ t('mail.cc', 'Cc') }} / {{ t('mail.bcc', 'Cci') }}
               </button>
             </div>
@@ -364,14 +364,14 @@
 
           <div class="d-flex justify-content-between align-items-center mb-1">
             <div class="d-flex gap-1">
-              <button type="button" class="ds-btn ds-btn-xs" :class="compose.mode === 'html' ? 'ds-btn-primary' : 'ds-btn-outline-secondary'" @click="compose.mode = 'html'">
+              <button type="button" class="ds-btn ds-btn-xs" :class="compose.mode === 'html' ? 'ds-btn-primary' : 'ds-btn-gray'" @click="compose.mode = 'html'">
                 {{ t('mail.html_mode', 'HTML') }}
               </button>
-              <button type="button" class="ds-btn ds-btn-xs" :class="compose.mode === 'text' ? 'ds-btn-primary' : 'ds-btn-outline-secondary'" @click="compose.mode = 'text'">
+              <button type="button" class="ds-btn ds-btn-xs" :class="compose.mode === 'text' ? 'ds-btn-primary' : 'ds-btn-gray'" @click="compose.mode = 'text'">
                 {{ t('mail.text_mode', 'Texte brut') }}
               </button>
             </div>
-            <label class="ds-btn ds-btn-xs ds-btn-outline-primary mb-0" style="cursor: pointer;">
+            <label class="ds-btn ds-btn-xs ds-btn-tinted mb-0" style="cursor: pointer;">
               <span>[[ uploadingAttachment ? i18n.uploading : '{{ t('mail.add_attachment', 'Joindre un fichier') }}' ]]</span>
               <input type="file" multiple class="d-none" @change="onAttachmentSelected" />
             </label>
@@ -399,11 +399,11 @@
           </div>
 
           <div class="d-flex justify-content-between align-items-center pt-2 border-top">
-            <button type="button" class="ds-btn ds-btn-sm ds-btn-outline-secondary" @click="saveDraftNow">
+            <button type="button" class="ds-btn ds-btn-sm ds-btn-gray" @click="saveDraftNow">
               {{ t('mail.save_draft_btn', 'Enregistrer brouillon') }}
             </button>
             <div class="d-flex gap-2">
-              <button type="button" class="ds-btn ds-btn-sm ds-btn-outline-secondary" @click="closeComposer">
+              <button type="button" class="ds-btn ds-btn-sm ds-btn-gray" @click="closeComposer">
                 {{ t('mail.cancel', 'Annuler') }}
               </button>
               <button type="submit" class="ds-btn ds-btn-sm ds-btn-primary" :disabled="sending">
@@ -520,16 +520,16 @@
             <div class="d-flex gap-2">
               <button
                 type="button"
-                class="ds-btn ds-btn-sm ds-btn-outline-primary"
+                class="ds-btn ds-btn-sm ds-btn-tinted"
                 :disabled="testingAccountId === acc.account_id"
                 @click="runSavedAccountTest(acc)"
               >
                 [[ testingAccountId === acc.account_id ? i18n.testing : '{{ t('mail.test_connection', 'Tester la connexion') }}' ]]
               </button>
-              <button type="button" class="ds-btn ds-btn-sm ds-btn-outline-secondary" @click="openEditModal(acc)">
+              <button type="button" class="ds-btn ds-btn-sm ds-btn-gray" @click="openEditModal(acc)">
                 {{ t('mail.edit_account', 'Modifier le compte') }}
               </button>
-              <button type="button" class="ds-btn ds-btn-sm ds-btn-outline-danger" @click="confirmDelete(acc)">
+              <button type="button" class="ds-btn ds-btn-sm ds-btn-danger-tinted" @click="confirmDelete(acc)">
                 {{ t('mail.delete', 'Supprimer') }}
               </button>
             </div>
@@ -553,7 +553,7 @@
           <h5 class="mb-0 fw-bold">
             [[ editingAccountId ? '{{ t('mail.edit_account', 'Modifier le compte') }}' : '{{ t('mail.new_account_wizard', 'Assistant de configuration de compte email') }}' ]]
           </h5>
-          <button type="button" class="ds-btn ds-btn-sm ds-btn-outline-secondary" @click="closeModal">✕</button>
+          <button type="button" class="ds-btn ds-btn-sm ds-btn-gray" @click="closeModal">✕</button>
         </div>
 
         <div v-if="formError" class="ds-alert ds-alert-danger mb-3">[[ formError ]]</div>
@@ -575,7 +575,7 @@
             <div class="col-12 col-md-4 d-flex align-items-end">
               <button
                 type="button"
-                class="ds-btn ds-btn-outline-primary w-100"
+                class="ds-btn ds-btn-tinted w-100"
                 :disabled="detecting || !form.email_address"
                 @click="runAutodiscover"
               >
@@ -696,14 +696,14 @@
           <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 pt-3 border-top">
             <button
               type="button"
-              class="ds-btn ds-btn-outline-primary"
+              class="ds-btn ds-btn-tinted"
               :disabled="testingForm || !form.imap_host || !form.smtp_host"
               @click="runFormConnectionTest"
             >
               [[ testingForm ? i18n.testing : '{{ t('mail.test_connection', 'Tester la connexion') }}' ]]
             </button>
             <div class="d-flex gap-2">
-              <button type="button" class="ds-btn ds-btn-outline-secondary" @click="closeModal">
+              <button type="button" class="ds-btn ds-btn-gray" @click="closeModal">
                 {{ t('mail.cancel', 'Annuler') }}
               </button>
               <button type="submit" class="ds-btn ds-btn-primary" :disabled="saving">
